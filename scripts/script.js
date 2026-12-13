@@ -158,3 +158,27 @@ if (document.readyState === 'loading') {
 } else {
     aplicarRevelacao();
 }
+
+// Menu do celular: o botão de três tracinhos abre e fecha a lista de links
+const menuBotao = document.querySelector('.menu-botao');
+const menuLinks = document.getElementById('menu-links');
+
+function abrirMenu(abrir) {
+    menuLinks.classList.toggle('aberto', abrir);
+    menuBotao.setAttribute('aria-expanded', abrir);
+    menuBotao.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+}
+
+menuBotao.addEventListener('click', () => {
+    abrirMenu(!menuLinks.classList.contains('aberto'));
+});
+
+// Fecha o menu depois de escolher uma seção
+menuLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => abrirMenu(false));
+});
+
+// Link "Pular para o conteúdo": além de rolar, leva o foco do teclado pro conteúdo
+document.querySelector('.pular-conteudo').addEventListener('click', () => {
+    document.getElementById('conteudo').focus({ preventScroll: true });
+});

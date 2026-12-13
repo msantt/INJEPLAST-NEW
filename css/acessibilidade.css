@@ -1,0 +1,134 @@
+/* ============================================================
+   Painel de acessibilidade (botão no canto inferior esquerdo)
+   ============================================================ */
+.a11y {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 1500;
+    font-family: 'Work Sans', sans-serif;
+}
+
+.a11y-botao {
+    width: 56px;
+    height: 56px;
+    border: 0;
+    border-radius: 50%;
+    background: #1a5fb4;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.a11y-botao svg {
+    width: 32px;
+    height: 32px;
+}
+
+.a11y-painel {
+    position: absolute;
+    left: 0;
+    bottom: 68px;
+    width: 260px;
+    padding: 16px;
+    background: #fff;
+    color: #1a1a1a;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.a11y-painel[hidden] {
+    display: none;
+}
+
+.a11y-titulo {
+    grid-column: 1 / -1;
+    margin: 0 0 4px;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.a11y-painel button {
+    min-height: 48px;
+    padding: 8px;
+    border: 2px solid #1a5fb4;
+    border-radius: 8px;
+    background: #fff;
+    color: #1a5fb4;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.a11y-painel button:hover,
+.a11y-painel button[aria-pressed="true"] {
+    background: #1a5fb4;
+    color: #fff;
+}
+
+.a11y-painel .a11y-largo {
+    grid-column: 1 / -1;
+}
+
+/* Trecho que está sendo lido em voz alta */
+.a11y-lendo {
+    background: #fff3a0 !important;
+    color: #1a1a1a !important;
+    outline: 3px solid #f5c400;
+    border-radius: 4px;
+}
+
+
+/* ============================================================
+   Alto contraste: fundo preto, texto branco, links amarelos
+   ============================================================ */
+html.alto-contraste body,
+html.alto-contraste body *:not(img):not(video):not(svg):not(path) {
+    background-color: #000 !important;
+    background-image: none !important;
+    color: #fff !important;
+    border-color: #fff !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+html.alto-contraste body *::before,
+html.alto-contraste body *::after {
+    background: none !important;
+}
+
+html.alto-contraste a,
+html.alto-contraste a * {
+    color: #ffeb3b !important;
+}
+
+html.alto-contraste input,
+html.alto-contraste textarea {
+    border: 2px solid #fff !important;
+}
+
+html.alto-contraste .a11y-painel button[aria-pressed="true"] {
+    background-color: #ffeb3b !important;
+    color: #000 !important;
+}
+
+html.alto-contraste .a11y-painel,
+html.alto-contraste .a11y-botao {
+    border: 2px solid #fff !important;
+}
+
+html.alto-contraste .a11y-lendo {
+    background-color: #ffeb3b !important;
+    color: #000 !important;
+}
+
+/* Os tracinhos do menu do celular também precisam aparecer no preto */
+html.alto-contraste .menu-botao span {
+    background-color: #fff !important;
+}
