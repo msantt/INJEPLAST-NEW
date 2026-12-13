@@ -24,7 +24,8 @@
     .slide-item {
         flex: 0 0 100% !important; /* Cada slide ocupa 100% da largura */
         scroll-snap-align: center !important; /* Alinha o slide no centro ao soltar */
-        height: 350px !important; /* Altura ajustada para celular */
+        height: auto !important; /* No celular a altura sai da proporção abaixo */
+        aspect-ratio: 2 / 1 !important;
     }
 
     /* 4. Esconde a barra de rolagem horizontal para ficar limpo */
@@ -81,8 +82,6 @@
     }
 
     /* Ajuste de Imagens e Carrossel */
-    .slide-item, 
-    .slides img, 
     .sobre-visual {
         height: 300px !important; /* Altura menor para não ocupar a tela toda */
         width: 100% !important;
@@ -317,7 +316,7 @@
         .slide-item {
             position: relative;
             width: 100%;
-            height: 650px;
+            aspect-ratio: 2 / 1; /* Mesma proporção dos banners (1182x592), assim nada é cortado */
             flex-shrink: 0;
             overflow: hidden;
             border-radius: 15px;
@@ -451,19 +450,20 @@
         }
 
         .anterior {
-            left: -20px;
+            left: 10px;
         }
 
         /* Pouco para fora para dar estilo */
         .proximo {
-            right: -20px;
+            right: 10px; /* Para fora da tela criava rolagem lateral */
         }
 
 
         /* Hero Section */
         .hero {
             margin-top: 50px;
-            height: 60vh;
+            min-height: 60vh; /* Mínimo, não máximo: em tela baixa a seção cresce em vez de cortar o texto */
+            padding: 4rem 0;
             background: linear-gradient(135deg, #f8f9fa 0%, var(--secondary) 100%);
             position: relative;
             overflow: hidden;
