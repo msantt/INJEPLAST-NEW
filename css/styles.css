@@ -63,24 +63,6 @@
         padding: 10px !important;
     }
 
-    /* Ajuste do Header e Menu para Celular */
-    nav {
-        flex-direction: column !important;
-        padding: 10px !important;
-    }
-
-    .nav-links {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        justify-content: center !important;
-        gap: 10px !important;
-        margin-top: 10px !important;
-    }
-
-    .nav-links li a {
-        font-size: 12px !important;
-    }
-
     /* Ajuste de Imagens e Carrossel */
     .sobre-visual {
         height: 300px !important; /* Altura menor para não ocupar a tela toda */
@@ -93,16 +75,16 @@
 
     /* Ajuste de Textos para não estourarem a tela */
     h1 {
-        font-size: 24px !important;
+        font-size: 1.5rem !important;
         line-height: 1.2 !important;
     }
 
     h2 {
-        font-size: 20px !important;
+        font-size: 1.25rem !important;
     }
 
     p {
-        font-size: 16px !important;
+        font-size: 1rem !important;
     }
 
     /* Ajuste de Botões e Formulários */
@@ -114,7 +96,7 @@
     .submit-button, .cta-button {
         width: 100% !important;
         padding: 15px !important;
-        font-size: 16px !important;
+        font-size: 1rem !important;
     }
 
     /* Ajuste de Seções */
@@ -133,7 +115,7 @@
 /* Ajuste específico para telas muito pequenas (Android Antigos/Pequenos) */
 @media screen and (max-width: 480px) {
     .hero h1 {
-        font-size: 20px !important;
+        font-size: 1.25rem !important;
     }
     
     .legenda {
@@ -1331,3 +1313,141 @@
             font-weight: bold;
             cursor: pointer;
         }
+
+/* ============================================================
+   Menu do celular e do tablet
+   Até 968px os links somem e entra o botão de três tracinhos.
+   ============================================================ */
+header nav {
+    position: relative;
+}
+
+.menu-botao {
+    display: none;
+}
+
+@media (max-width: 968px) {
+    nav {
+        flex-direction: row;
+        padding: 10px 16px;
+    }
+
+    .logo img {
+        width: 150px;
+    }
+
+    .logo::before {
+        height: 48px;
+    }
+
+    .menu-botao {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 48px;
+        height: 48px;
+        padding: 12px;
+        background: none;
+        border: 0;
+        cursor: pointer;
+    }
+
+    .menu-botao span {
+        display: block;
+        height: 3px;
+        background: var(--text-dark);
+        border-radius: 2px;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Os três tracinhos viram um X quando o menu está aberto */
+    .menu-botao[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-botao[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-botao[aria-expanded="true"] span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 0;
+        background: #fff;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-links.aberto {
+        display: flex;
+    }
+
+    /* 48px de altura: tamanho mínimo confortável para o dedo */
+    .nav-links a {
+        display: block;
+        padding: 14px 24px;
+        font-size: 1rem;
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    .carrossel {
+        margin-top: 70px;
+    }
+
+    /* 3 colunas de no mínimo 300px não cabem no tablet: vira 2 */
+    .segmentos-grid,
+    .noticias-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* ============================================================
+   Navegação por teclado
+   ============================================================ */
+
+/* Link escondido que aparece no primeiro Tab: pula direto pro conteúdo */
+.pular-conteudo {
+    position: absolute;
+    top: 0;
+    left: -9999px;
+    z-index: 2000;
+    padding: 12px 20px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 0 0 8px 0;
+}
+
+.pular-conteudo:focus {
+    left: 0;
+}
+
+/* Contorno visível em quem está com o foco do teclado */
+:focus-visible {
+    outline: 3px solid #1a73e8;
+    outline-offset: 2px;
+}
+
+/* Quem pediu ao sistema para reduzir movimento não recebe animações */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

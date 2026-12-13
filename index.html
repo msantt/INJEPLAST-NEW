@@ -10,16 +10,23 @@
         href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Work+Sans:wght@300;400;600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/acessibilidade.css">
     <link rel="icon" type="image/png" href="assets/icons/logo-title-icon.png">
 
 </head>
 
 <body>
+    <a href="#conteudo" class="pular-conteudo">Pular para o conteúdo</a>
+
     <!-- Header -->
     <header>
-        <nav>
+        <nav aria-label="Menu principal">
             <div class="logo"><img src="assets/img/LOGO/Logotipo.png" alt="Injeplast New"></div>
-            <ul class="nav-links">
+            <button type="button" class="menu-botao" aria-expanded="false" aria-controls="menu-links"
+                aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="menu-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#sobre">Sobre</a></li>
                 <li><a href="#missao-valores">Missão & Valores</a></li>
@@ -31,10 +38,12 @@
         </nav>
     </header>
 
+    <main id="conteudo" tabindex="-1">
+
     <!-- Carrossel -->
     <section class="carrossel revelar" id="carrossel">
         <div class="carrossel-container">
-            <button class="anterior" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="anterior" onclick="moveSlide(-1)" aria-label="Foto anterior">&#10094;</button>
 
             <div class="carrossel-div">
                 <div class="slides">
@@ -80,7 +89,7 @@
                 </div>
             </div>
 
-            <button class="proximo" onclick="moveSlide(1)">&#10095;</button>
+            <button class="proximo" onclick="moveSlide(1)" aria-label="Próxima foto">&#10095;</button>
         </div>
     </section>
 
@@ -488,6 +497,8 @@
         </div>
     </section>
 
+    </main>
+
     <!-- Footer -->
     <footer>
         <div class="footer-content revelar">
@@ -521,6 +532,35 @@
 
     <!-- Scripts usados de interação-->
     <script src="scripts/script.js"></script>
+
+    <!-- Painel de acessibilidade -->
+    <div class="a11y">
+        <div class="a11y-painel" id="a11y-painel" role="group" aria-label="Opções de acessibilidade" hidden>
+            <p class="a11y-titulo">Acessibilidade</p>
+            <button type="button" id="a11y-ouvir" class="a11y-largo" aria-pressed="false">Ouvir a página</button>
+            <button type="button" id="a11y-maior" aria-label="Aumentar a letra">A+</button>
+            <button type="button" id="a11y-menor" aria-label="Diminuir a letra">A-</button>
+            <button type="button" id="a11y-contraste" class="a11y-largo" aria-pressed="false">Alto contraste</button>
+            <button type="button" id="a11y-resetar" class="a11y-largo">Voltar ao padrão</button>
+        </div>
+        <button type="button" class="a11y-botao" id="a11y-botao" aria-expanded="false" aria-controls="a11y-painel"
+            aria-label="Opções de acessibilidade">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="12" cy="4" r="2" />
+                <path d="M21 9h-6v13h-2v-6h-2v6H9V9H3V7h18v2z" />
+            </svg>
+        </button>
+    </div>
+    <script src="scripts/acessibilidade.js"></script>
+
+    <!-- VLibras: tradução do site para Libras (Governo Federal, gratuito) -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
 
 </body>
 
