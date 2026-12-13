@@ -3,15 +3,19 @@ const compression = require('compression');
 const path = require('path');
 
 const app = express();
+const PORT = process.env.PORT || 3000;
+const cache = { maxAge: '1d' };
 
-// Ativa GZIP
+// Compacta as respostas com GZIP
 app.use(compression());
 
-// Serve os arquivos da pasta atual
-app.use(express.static(path.join(__dirname), {
-  maxAge: '1d' // Cache de 1 dia
-}));
+// Só as pastas públicas do site. A raiz do projeto não é servida, então
+// server.js, package.json e node_modules não ficam acessíveis pelo navegador.
+app.use('/assets', express.static(path.join(__dirname, 'assets'), cache));
+app.use('/css', express.static(path.join(__dirname, 'css'), cache));
+app.use('/scripts', express.static(path.join(__dirname, 'scripts'), cache));
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 
-app.listen(3000, () => {
-  console.log('Servidor rodando com GZIP em http://localhost:3000');
+app.listen(PORT, () => {
+  console.log(`Site rodando em http://localhost:${PORT}`);
 });

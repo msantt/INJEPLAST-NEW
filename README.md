@@ -1,57 +1,60 @@
-# Injeplast New - Website Institucional
+# Injeplast New: site institucional
 
-![Status](https://img.shields.io/badge/Status-Projeto%20Particular-orange?style=flat-square)
-![Build](https://img.shields.io/badge/Build-MVP%20Funcional-success?style=flat-square)
-![Last Update](https://img.shields.io/badge/Atualizado-30/04/2026-blue?style=flat-square)
+Site institucional da **Injeplast New**, indústria de injeção plástica. Apresenta a empresa, missão e valores, segmentos atendidos e um formulário de contato que envia as solicitações por email.
 
-> **Nota:** Este repositório é mantido para fins de consulta técnica e histórico de desenvolvimento. É uma LongPage funcional de propriedade da **Injeplast New**.
+> Projeto de propriedade da Injeplast New. Este repositório guarda o código e o histórico de desenvolvimento do site.
 
-## 🏢 Sobre o Projeto
-Plataforma digital desenvolvida para a **Injeplast New**, empresa focada no tratamento e industrialização de moldes plásticos. O projeto reflete a precisão da engenharia aplicada na fábrica, priorizando clareza técnica e rigor estético em cada detalhe da interface.
+## Tecnologias
 
-## 🚀 Tecnologias e Integrações
-As tecnologias foram escolhidas para garantir performance e uma experiência de usuário fluida:
+- **HTML, CSS e JavaScript** puros, sem framework
+- **EmailJS** para enviar o formulário de contato direto do navegador
+- **Node.js + Express** para servir o site com compressão GZIP e cache
 
-* ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-* ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
-* ![JavaScript](https://img.shields.io/badge/javascript-%23F7DF1E.svg?style=for-the-badge&logo=javascript&logoColor=black)
-* **EmailJS API:** Integração para captura de leads e envio de formulários via client-side.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
 
-## 🛠 Especificações Técnicas
-* **Layout:** Grid estruturado em 3 colunas para as seções de serviços e notícias.
-* **Responsividade:** Adaptação completa via CSS Flexbox e Grid Layout.
-* **Interatividade:** Manipulação de DOM e lógica de interface via JavaScript Vanilla.
-* **Formulário Dinâmico:** Sistema de envio com feedback de estado ("Enviando...") e validação de campos.
+## Funcionalidades
 
-## 📂 Estrutura de Diretórios
-```text
-├── assets/
-│   ├── icons/         # Ícones técnicos e institucionais
-│   └── img/           # Logotipo e ativos de marca
-├── css/
-│   └── styles.css     # Estilização global e layouts
-├── node_modules/      # Dependências do projeto (Node.js)
-├── scripts/
-│   ├── email.js       # Módulo de integração EmailJS
-│   ├── package.json   # Configurações de scripts locais
-│   └── script.js      # Funções gerais de interface (UI/UX)
-├── .hintrc            # Configuração de linting/análise de código
-├── index.html         # Estrutura principal do site
-├── package.json       # Gerenciamento de dependências e metadados
-├── README.md          # Documentação do projeto
-└── server.js          # Configuração do servidor local
+- Layout responsivo com CSS Grid e Flexbox
+- Carrossel de fotos com troca automática, pausa ao passar o mouse e foto ampliada (lightbox) ao clicar
+- Animações de entrada conforme a página rola
+- Formulário de contato com validação, estado de "Enviando..." e mensagem de erro amigável
+
+## Como rodar
+
+Pré-requisito: Node.js 18 ou mais novo.
+
+```bash
+npm install
+npm start
 ```
 
-📈 Roadmap de Desenvolvimento
-[x] Desenvolvimento da interface responsiva.
+O site abre em `http://localhost:3000`. Para usar outra porta: `PORT=8080 npm start`.
 
-[x] Implementação de Carrossel e Lightbox.
+O servidor entrega só as pastas públicas (`assets/`, `css/`, `scripts/` e o `index.html`). Arquivos como `server.js`, `package.json` e `node_modules/` não ficam acessíveis pelo navegador.
 
-[x] Integração funcional com EmailJS para captação de leads.
+## Estrutura
 
-[ ] Implementação de sistema de controle de entrega de moldes (MVP).
+```text
+├── assets/
+│   ├── icons/        # ícones das seções
+│   └── img/          # logotipo e fotos do carrossel
+├── css/
+│   └── styles.css    # estilos e layouts
+├── scripts/
+│   ├── email.js      # envio do formulário pelo EmailJS
+│   └── script.js     # carrossel, lightbox, rolagem e animações
+├── index.html        # página do site
+├── server.js         # servidor Express
+└── package.json
+```
 
-[ ] Integração com banco de dados PostgreSQL.
+## Formulário de contato (EmailJS)
 
-⚖️ Propriedade e Contato
-O conteúdo reflete os serviços de industrialização, polimento e manutenção técnica de moldes da Injeplast New. Todos os direitos reservados.
+A chave usada em `scripts/email.js` é a chave **pública** do EmailJS, feita para ficar no navegador. Para ninguém usar a conta a partir de outro site, restrinja os domínios permitidos no painel do EmailJS (Account → Security). Os IDs do serviço e do template ficam no mesmo arquivo.
+
+## Licença
+
+Todos os direitos reservados à Injeplast New.
