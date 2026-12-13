@@ -28,13 +28,6 @@
             lastScroll = currentScroll;
         });
 
-        // Formulário de contato
-        document.querySelector('.contato-form form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('Obrigado pelo contato! Retornaremos em breve.');
-            e.target.reset();
-        });
-
         // Animações de entrada ao scroll
         const observerOptions = {
             threshold: 0.1,
@@ -76,8 +69,8 @@
     slides.style.transform = `translateX(${offset}px)`;
 }
 
-// Opcional: Faz girar sozinho a cada 5 segundos
-let tempoSlide = 5000; // Seus 8 segundos
+// Troca de slide sozinho a cada 5 segundos
+let tempoSlide = 5000;
 let slideTimer;
 
 // Função para iniciar/reiniciar o tempo
@@ -105,28 +98,35 @@ iniciarAutoPlay();
 
 
 
-/*  function abrirLightbox(src) {
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    
-    lightboxImg.src = src; // Define a imagem que foi clicada
-    lightbox.style.display = 'flex'; // Mostra o modal
-    
-    // Pequeno delay para a animação de escala funcionar
-    setTimeout(() => {
-        lightbox.classList.add('ativo');
-    }, 10);
-};
+// Lightbox: clicar numa foto do carrossel abre ela ampliada
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
 
-    function fecharLightbox() {
-    const lightbox = document.getElementById('lightbox');
+function abrirLightbox(img) {
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightbox.style.display = 'flex';
+    stopAutoPlay();
+    // Pequeno atraso para a animação de escala funcionar
+    setTimeout(() => lightbox.classList.add('ativo'), 10);
+}
+
+function fecharLightbox() {
     lightbox.classList.remove('ativo');
-    
-    // Espera a animação acabar para esconder o display
+    // Espera a animação acabar para esconder
     setTimeout(() => {
         lightbox.style.display = 'none';
     }, 300);
-}; */
+    iniciarAutoPlay();
+}
+
+document.querySelectorAll('.slide-item').forEach(item => {
+    item.addEventListener('click', () => abrirLightbox(item.querySelector('img')));
+});
+lightbox.addEventListener('click', fecharLightbox);
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && lightbox.classList.contains('ativo')) fecharLightbox();
+});
 
 // Função para ativar o efeito
 function aplicarRevelacao() {
